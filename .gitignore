@@ -23,6 +23,10 @@ target/
 # Muy importante: Ignorar la carpeta de datos de Postgres que definimos antes
 docker/postgres-data/
 
+# Logs de la aplicación
+/logs/
+*.log
+
 # --- CONFIGURACIÓN SENSIBLE ---
 # Si en el futuro usas archivos .env para contraseñas
 .env
