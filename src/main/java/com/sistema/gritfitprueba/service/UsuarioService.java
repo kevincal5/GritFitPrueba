@@ -1,5 +1,6 @@
 package com.sistema.gritfitprueba.service;
 
+import com.sistema.gritfitprueba.dto.AuthResponseDTO;
 import com.sistema.gritfitprueba.dto.LoginRequestDTO;
 import com.sistema.gritfitprueba.dto.UsuarioDTO;
 import com.sistema.gritfitprueba.mapper.UsuarioMapper;
@@ -17,6 +18,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Slf4j
 public class UsuarioService {
+    private final JwtService jwtService;
     private final UsuarioMapper usuarioMapper;
     private final UsuarioRepository usuarioRepository;
     private final BCryptPasswordEncoder passwordEncoder;
@@ -43,7 +45,7 @@ public class UsuarioService {
         return usuarioMapper.toDTO(usuario);
     }
 
-    public UsuarioDTO login(LoginRequestDTO loginDto) {
+    public AuthResponseDTO login(LoginRequestDTO loginDto) {
         log.info("Iniciando cuenta para login: {}", loginDto.email());
         /*Usamos el mismo mensaje ("Credenciales inválidas") tanto si el email no existe como si la contraseña es errónea. Así no le damos pistas a un atacante sobre qué parte falló.*/
         Usuario usuario = usuarioRepository.findByEmail(loginDto.email()).orElseThrow(()-> new RuntimeException("Credenciales inválidas"));
@@ -55,6 +57,11 @@ public class UsuarioService {
             throw new RuntimeException("Credenciales inválidas");
         }
 
-        return usuarioMapper.toDTO(usuario);
+        String miTokenGenerado = jwtService.generarToken(usuario.getEmail());
+
+        UsuarioDTO usuarioDTO = usuarioMapper.toDTO(usuario);
+
+        log.info("Token generado con éxito: {}", miTokenGenerado);
+        return new AuthResponseDTO(miTokenGenerado, usuarioDTO);
     }
 }

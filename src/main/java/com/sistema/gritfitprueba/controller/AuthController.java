@@ -1,5 +1,6 @@
 package com.sistema.gritfitprueba.controller;
 
+import com.sistema.gritfitprueba.dto.AuthResponseDTO;
 import com.sistema.gritfitprueba.dto.LoginRequestDTO;
 import com.sistema.gritfitprueba.dto.UsuarioDTO;
 import com.sistema.gritfitprueba.service.UsuarioService;
@@ -20,14 +21,14 @@ public class AuthController {
     private final UsuarioService usuarioService;
 
     @PostMapping("/login")
-    public ResponseEntity<UsuarioDTO> login(@Valid @RequestBody LoginRequestDTO loginDto) {
+    public ResponseEntity<AuthResponseDTO> login(@Valid @RequestBody LoginRequestDTO loginDto) {
         // Log de nivel INFO: Rastreamos la intención
         log.info(">>> Solicitud de login recibida para el email: {}", loginDto.email());
 
-        UsuarioDTO usuarioAutenticado = usuarioService.login(loginDto);
+        AuthResponseDTO response = usuarioService.login(loginDto);
 
         // Log de éxito
-        log.info("<<< Login exitoso para el usuario con UUID: {}", usuarioAutenticado.idPublico());
-        return ResponseEntity.ok(usuarioAutenticado);
+        log.info("<<< Login exitoso para el usuario con UUID: {}", response.usuario().idPublico());
+        return ResponseEntity.ok(response);
     }
 }
