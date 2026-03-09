@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -31,5 +32,20 @@ public class GlobalExceptionHandler {
         });
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errores);
+    }
+
+    @ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<ErrorRespuesta> handleNotFound(RuntimeException e) {
+        if (e.getMessage().contains("no encontrado")) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorRespuesta(e.getMessage(), HttpStatus.NOT_FOUND.value()));
+        }
+
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(new ErrorRespuesta("Error interno del servidor", HttpStatus.INTERNAL_SERVER_ERROR.value()));
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErrorRespuesta> handleTypeMismatch(MethodArgumentTypeMismatchException e) {
+        String mensaje = String.format("El parámetro '%s' debe ser un UUID válido.",e.getName());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(new ErrorRespuesta(mensaje, HttpStatus.BAD_REQUEST.value()));
     }
 }
