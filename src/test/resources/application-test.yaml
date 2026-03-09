@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    # Modo PostgreSQL para que H2 entienda tus scripts de Flyway
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: validate
+    show-sql: false # En tests no queremos ensuciar la consola de logs
+
+  flyway:
+    enabled: true
+    clean-disabled: false # Permite que Flyway limpie la BD entre tests si es necesario
