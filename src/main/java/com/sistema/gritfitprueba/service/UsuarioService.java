@@ -1,5 +1,6 @@
 package com.sistema.gritfitprueba.service;
 
+import com.sistema.gritfitprueba.dto.LoginRequestDTO;
 import com.sistema.gritfitprueba.dto.UsuarioDTO;
 import com.sistema.gritfitprueba.mapper.UsuarioMapper;
 import com.sistema.gritfitprueba.model.Usuario;
@@ -38,6 +39,21 @@ public class UsuarioService {
 
     public UsuarioDTO findByUuid(UUID uuid) {
         Usuario usuario = usuarioRepository.findByUuid(uuid).orElseThrow(() -> new RuntimeException("Usuario no encontrado con el UUID: " + uuid));
+
+        return usuarioMapper.toDTO(usuario);
+    }
+
+    public UsuarioDTO login(LoginRequestDTO loginDto) {
+        log.info("Iniciando cuenta para login: {}", loginDto.email());
+        /*Usamos el mismo mensaje ("Credenciales inválidas") tanto si el email no existe como si la contraseña es errónea. Así no le damos pistas a un atacante sobre qué parte falló.*/
+        Usuario usuario = usuarioRepository.findByEmail(loginDto.email()).orElseThrow(()-> new RuntimeException("Credenciales inválidas"));
+
+        log.info("Usuario encontrado, verificando password...");
+
+        if (!passwordEncoder.matches(loginDto.password(), usuario.getPassword())) {
+            log.warn("Password incorrecta para el usuario: {}", loginDto.email());
+            throw new RuntimeException("Credenciales inválidas");
+        }
 
         return usuarioMapper.toDTO(usuario);
     }
