@@ -32,7 +32,7 @@ public class UsuarioController {
         return ResponseEntity.ok(usuarioService.findByUuid(uuid));
     }
 
-    @GetMapping("/me")
+    @GetMapping("/perfil")
     public ResponseEntity<UsuarioDTO> obtenerPerfil() {
         log.info("Iniciando obtenerPerfil");
         return ResponseEntity.ok(usuarioService.obtenerUsuarioActual());

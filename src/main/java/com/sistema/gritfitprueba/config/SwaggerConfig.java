@@ -10,18 +10,23 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class SwaggerConfig {
+
     @Bean
     public OpenAPI customOpenAPI() {
+        final String securitySchemeName = "bearerAuth";
+
         return new OpenAPI()
-                .info(new Info()
-                        .title("GritfitPrueba")
-                        .version("1.0")
-                        .description("Documentación de la API para el sistema de gestión de entrenamientos Gritfit"))
-                .addSecurityItem(new SecurityRequirement().addList("BearerAuth"))
+//                .info(new Info()
+//                        .title("GritfitPrueba")
+//                        .version("1.0")
+//                        .description("Documentación de la API para el sistema de gestión de entrenamientos Gritfit"))
+                .addSecurityItem(new SecurityRequirement().addList(securitySchemeName))
                 .components(new Components()
-                        .addSecuritySchemes("bearerAuth", new SecurityScheme()
-                        .type(SecurityScheme.Type.HTTP)
-                        .scheme("bearer")
-                        .bearerFormat("JWT")));
+                        .addSecuritySchemes(securitySchemeName,
+                                new SecurityScheme()
+                                        .name(securitySchemeName)
+                                        .type(SecurityScheme.Type.HTTP)
+                                        .scheme("bearer")
+                                        .bearerFormat("JWT")));
     }
 }

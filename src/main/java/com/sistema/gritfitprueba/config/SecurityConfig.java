@@ -27,18 +27,19 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth-> auth
+                        //Documentación Swagger
+                        .requestMatchers(
+                                "/v3/api-docs/**",
+                                "/v3/api-docs.yaml",
+                                "/swagger-ui/**",
+                                "/swagger-ui.html"
+                        ).permitAll()
+
                         .requestMatchers("/api/auth/**").permitAll()
 
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
 
                         .requestMatchers("/api/entrenamientos/**").hasAnyRole("USER", "ADMIN")
-
-                        //Documentación Swagger
-                        .requestMatchers("/v3/api-docs/**",
-                                "/v3/api-docs.yaml",
-                                "/swagger-ui/**",
-                                "/swagger-ui.html"
-                        ).permitAll()
 
                         .anyRequest().authenticated()
                 )
@@ -49,4 +50,5 @@ public class SecurityConfig {
 
         return http.build();
     }
+
 }
