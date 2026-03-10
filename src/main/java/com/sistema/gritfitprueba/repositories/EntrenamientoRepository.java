@@ -1,6 +1,7 @@
 package com.sistema.gritfitprueba.repositories;
 
 import com.sistema.gritfitprueba.model.Entrenamiento;
+import com.sistema.gritfitprueba.model.Usuario;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -10,7 +11,7 @@ import java.util.UUID;
 
 @Repository
 public interface EntrenamientoRepository extends JpaRepository<Entrenamiento, Integer> {
-    List<Entrenamiento> findByUsuarioEmail(String email);
+    List<Entrenamiento> findAllByUsuarioEmail(String email);
 
     Optional<Entrenamiento> findByUuid(UUID uuid);
 }

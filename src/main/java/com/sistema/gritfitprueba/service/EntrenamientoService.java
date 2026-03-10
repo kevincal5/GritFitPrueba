@@ -33,7 +33,7 @@ public class EntrenamientoService {
     }
 
     public List<EntrenamientoResponseDTO> listarEntrenamientosPorUsuario(String email){
-        return entrenamientoRepository.findByUsuarioEmail(email)
+        return entrenamientoRepository.findAllByUsuarioEmail(email)
                 .stream()
                 .map(entrenamientoMapper::toResponse)
                 .toList();
