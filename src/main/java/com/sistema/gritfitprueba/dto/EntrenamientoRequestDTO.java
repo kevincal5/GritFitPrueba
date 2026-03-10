@@ -1,9 +1,8 @@
 package com.sistema.gritfitprueba.dto;
 
-import com.sistema.gritfitprueba.model.Usuario;
 import io.swagger.v3.oas.annotations.media.Schema;
 
-import java.time.LocalDateTime;
+import java.util.List;
 
 public record EntrenamientoRequestDTO(
         @Schema(example = "Rutina de Pierna", description = "Nombre del entrenamiento")
@@ -13,6 +12,9 @@ public record EntrenamientoRequestDTO(
         String descripcion,
 
         @Schema(example = "60")
-        Integer duracionMinutos
+        Integer duracionMinutos,
+
+        @Schema(description = "Lista de ejercicios del entrenamiento")
+        List<EjercicioRequestDTO> ejercicios
 ) {
 }

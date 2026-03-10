@@ -32,7 +32,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ErrorRespuestaDTO> handleAccessDeniedException(Exception ex, HttpServletRequest request) {
         return buildErrorResponse(
-                "No tienes permiso para realizar esta acción",
+                ex.getMessage(),
                 HttpStatus.FORBIDDEN,
                 request
         );
