@@ -16,11 +16,18 @@ public class JwtService {
 
     private static final long EXPIRATION_TIME = 86_400_000;
 
-    public String generarToken(String email) {
-        return Jwts.builder().setSubject(email).setIssuedAt(new Date(System.currentTimeMillis()))
+    public String generarToken(String email, String rol) {
+        return Jwts.builder()
+                .claim("rol","ROLE_" + rol)
+                .setSubject(email)
+                .setIssuedAt(new Date(System.currentTimeMillis()))
                 .setExpiration(new Date(System.currentTimeMillis() + EXPIRATION_TIME))
                 .signWith(SECRET_KEY)
                 .compact();
+    }
+
+    public String extraerRol(String token){
+        return extraerClaim(token, claims -> claims.get("rol", String.class));
     }
 
     public String extraerEmail(String token) {

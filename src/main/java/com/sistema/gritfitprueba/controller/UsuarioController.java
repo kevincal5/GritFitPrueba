@@ -32,6 +32,12 @@ public class UsuarioController {
         return ResponseEntity.ok(usuarioService.findByUuid(uuid));
     }
 
+    @GetMapping("/me")
+    public ResponseEntity<UsuarioDTO> obtenerPerfil() {
+        log.info("Iniciando obtenerPerfil");
+        return ResponseEntity.ok(usuarioService.obtenerUsuarioActual());
+    }
+
     @PostMapping
     public ResponseEntity<UsuarioDTO> createUsuario(@Valid @RequestBody UsuarioDTO usuarioDTO) {
         log.info("Iniciando createUsuario: {}", usuarioDTO);

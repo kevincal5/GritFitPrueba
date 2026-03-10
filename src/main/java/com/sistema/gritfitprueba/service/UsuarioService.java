@@ -8,6 +8,7 @@ import com.sistema.gritfitprueba.model.Usuario;
 import com.sistema.gritfitprueba.repositories.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -48,7 +49,7 @@ public class UsuarioService {
     public AuthResponseDTO login(LoginRequestDTO loginDto) {
         log.info("Iniciando cuenta para login: {}", loginDto.email());
         /*Usamos el mismo mensaje ("Credenciales inválidas") tanto si el email no existe como si la contraseña es errónea. Así no le damos pistas a un atacante sobre qué parte falló.*/
-        Usuario usuario = usuarioRepository.findByEmail(loginDto.email()).orElseThrow(()-> new RuntimeException("Credenciales inválidas"));
+        Usuario usuario = usuarioRepository.findByEmail(loginDto.email()).orElseThrow(() -> new RuntimeException("Credenciales inválidas"));
 
         log.info("Usuario encontrado, verificando password...");
 
@@ -57,11 +58,19 @@ public class UsuarioService {
             throw new RuntimeException("Credenciales inválidas");
         }
 
-        String miTokenGenerado = jwtService.generarToken(usuario.getEmail());
+        String miTokenGenerado = jwtService.generarToken(usuario.getEmail(),usuario.getRol().name());
 
         UsuarioDTO usuarioDTO = usuarioMapper.toDTO(usuario);
 
         log.info("Token generado con éxito: {}", miTokenGenerado);
         return new AuthResponseDTO(miTokenGenerado, usuarioDTO);
+    }
+
+    public UsuarioDTO obtenerUsuarioActual() {
+        String email = (String) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+
+        Usuario usuario = usuarioRepository.findByEmail(email).orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+
+        return usuarioMapper.toDTO(usuario);
     }
 }

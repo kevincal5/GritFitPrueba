@@ -1,5 +1,6 @@
 package com.sistema.gritfitprueba.model;
 
+import com.sistema.gritfitprueba.model.enums.Rol;
 import jakarta.persistence.*;
 
 import lombok.Getter;
@@ -18,7 +19,7 @@ public class Usuario {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "uuid",unique = true, nullable = false, updatable = false,insertable = true)
+    @Column(name = "uuid",unique = true, nullable = false)
     @Generated(event = EventType.INSERT)
     private UUID uuid;
 
@@ -26,4 +27,8 @@ public class Usuario {
     private String nombre;
     private String password;
     private String email;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Rol rol = Rol.USER;
 }
