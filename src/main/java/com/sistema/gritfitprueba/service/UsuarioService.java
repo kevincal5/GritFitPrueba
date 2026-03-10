@@ -2,9 +2,11 @@ package com.sistema.gritfitprueba.service;
 
 import com.sistema.gritfitprueba.dto.AuthResponseDTO;
 import com.sistema.gritfitprueba.dto.LoginRequestDTO;
+import com.sistema.gritfitprueba.dto.RegistroRequestDTO;
 import com.sistema.gritfitprueba.dto.UsuarioDTO;
 import com.sistema.gritfitprueba.mapper.UsuarioMapper;
 import com.sistema.gritfitprueba.model.Usuario;
+import com.sistema.gritfitprueba.model.enums.Rol;
 import com.sistema.gritfitprueba.repositories.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -64,6 +66,19 @@ public class UsuarioService {
 
         log.info("Token generado con éxito: {}", miTokenGenerado);
         return new AuthResponseDTO(miTokenGenerado, usuarioDTO);
+    }
+
+    public void registrar(RegistroRequestDTO registroDto) {
+        if (usuarioRepository.existsByEmail(registroDto.email())) {
+            throw new RuntimeException("Usuario existente");
+        }
+
+        Usuario usuario = new Usuario();
+        usuario.setNombre(registroDto.username());
+        usuario.setEmail(registroDto.email());
+        usuario.setPassword(passwordEncoder.encode(registroDto.password()));
+        usuario.setRol(Rol.USER);
+        usuarioRepository.save(usuario);
     }
 
     public UsuarioDTO obtenerUsuarioActual() {
