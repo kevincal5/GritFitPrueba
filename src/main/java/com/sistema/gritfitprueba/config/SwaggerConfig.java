@@ -16,10 +16,10 @@ public class SwaggerConfig {
         final String securitySchemeName = "bearerAuth";
 
         return new OpenAPI()
-//                .info(new Info()
-//                        .title("GritfitPrueba")
-//                        .version("1.0")
-//                        .description("Documentación de la API para el sistema de gestión de entrenamientos Gritfit"))
+                .info(new Info()
+                        .title("GritfitPrueba")
+                        .version("1.0")
+                        .description("Documentación de la API para el sistema de gestión de entrenamientos Gritfit"))
                 .addSecurityItem(new SecurityRequirement().addList(securitySchemeName))
                 .components(new Components()
                         .addSecuritySchemes(securitySchemeName,
